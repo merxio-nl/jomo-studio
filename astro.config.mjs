@@ -3,14 +3,12 @@ import { defineConfig } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
 
-// No production domain has been assigned yet (still Vercel Preview-only —
-// see docs/DECISIONS.md ADR-010). `site` drives canonical/hreflang/OG URLs
-// and the sitemap, so it's derived from Vercel's own build-time env vars
-// instead of a guessed/hardcoded domain: VERCEL_PROJECT_PRODUCTION_URL is
-// the assigned production URL (works even on preview builds),
-// VERCEL_URL is the current deployment's own URL as a fallback, and
-// localhost covers local dev/build. Once a real domain is attached, this
-// resolves correctly with no code change.
+// The production domain is https://jomostudio.nl (see docs/PROJECT.md).
+// `site` drives canonical/hreflang/OG URLs and the sitemap, and is derived
+// from Vercel's own build-time env vars rather than hardcoded:
+// VERCEL_PROJECT_PRODUCTION_URL is the assigned production URL (works even
+// on preview builds), VERCEL_URL is the current deployment's own URL as a
+// fallback, and localhost covers local dev/build.
 const site = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
   : process.env.VERCEL_URL
