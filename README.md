@@ -5,6 +5,8 @@ development. This repository is the actively maintained JOMO Studio
 website: a multilingual (EN/RU/NL) Astro site with a homepage, a Work
 index, and per-project case studies.
 
+Production: <https://jomostudio.nl>
+
 See `docs/PROJECT.md` for verified project facts and development
 history, and `docs/DECISIONS.md` for architecture decisions (including
 how this project was extracted into its own repository — ADR-012).
@@ -29,33 +31,51 @@ literal translations — see `docs/DECISIONS.md` ADR-009.
 
 ```text
 jomo-studio/
-├── brand/                logo/wordmark/OG-card source assets — see brand/README.md
-├── docs/                 PROJECT.md, WORKFLOW.md, DECISIONS.md
+├── brand/                logo, OG-card and business card assets — see brand/README.md
+├── docs/                 project documentation (see Documentation below)
 ├── public/               static assets, served as-is (images, favicon, og-image.png)
 ├── src/
 │   ├── components/       shared UI components
 │   │   └── views/        full-page views, parameterized by lang (en/ru/nl)
 │   ├── content/projects/ project data, one folder per locale (en/, ru/, nl/)
+│   ├── content.config.ts content collection schema
 │   ├── i18n/              UI copy dictionary + locale helpers
 │   ├── layouts/           Base.astro (document shell, fonts, metadata)
 │   ├── pages/             EN routes; RU/NL routes live under pages/ru/, pages/nl/;
 │   │                      also sitemap.xml.ts, robots.txt.ts, 404.astro
 │   └── styles/            global.css (design tokens, base styles)
+├── AGENTS.md             canonical rules for coding agents
+├── CLAUDE.md             Claude Code entry point, imports AGENTS.md
 ├── astro.config.mjs
 ├── package.json
 └── tsconfig.json
 ```
 
+## Documentation
+
+| File | Contents |
+| :--- | :--- |
+| `AGENTS.md` | Canonical agent rules |
+| `docs/PROJECT.md` | Verified project facts, architecture and history |
+| `docs/WORKFLOW.md` | Responsibilities, Git workflow and PR handoff |
+| `docs/DECISIONS.md` | Architecture decision records |
+| `docs/ROADMAP.md` | Current iteration and deferred work |
+| `docs/MARKETING.md` | Marketing tracking and print campaigns |
+| `brand/README.md` | Brand assets |
+
 ## Local development
+
+Requires Node `>=22.12.0`.
 
 ```bash
 npm install
 npm run dev          # start local dev server at localhost:4321
 ```
 
-When running through Claude Code, start the dev server in background
-mode (`astro dev --background`) and manage it with `astro dev stop`,
-`astro dev status`, and `astro dev logs`.
+Coding agents start the dev server in background mode
+(`npm run astro -- dev --background`) and manage it with
+`npm run astro -- dev stop`, `npm run astro -- dev status`, and
+`npm run astro -- dev logs`.
 
 ## Build / check
 
@@ -91,7 +111,8 @@ until the repository owner explicitly approves merging to `main`. See
 
 ## Workflow
 
-This repository follows an owner → ChatGPT (architect/reviewer) →
-Claude Code (implementer) collaboration model, with GitHub as the shared
-source of truth. See `CLAUDE.md` for agent-specific rules and
-`docs/WORKFLOW.md` for the full process.
+The repository owner makes final decisions, ChatGPT is architect and
+reviewer, and Codex (in VS Code) is the primary implementation agent, with
+Claude Code as an alternative. GitHub is the shared source of truth. See
+`AGENTS.md` for agent rules, `docs/WORKFLOW.md` for the full process, and
+`docs/DECISIONS.md` ADR-014 for the decision.

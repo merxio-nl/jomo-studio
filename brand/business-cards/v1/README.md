@@ -21,7 +21,8 @@ Approved first business-card design for JOMO Studio.
 - Artwork size with bleed: 91 × 61 mm
 - Two-sided
 - First intended run: 100 cards
-- Planned print: Berlin, August 2026
+- Original print plan: Berlin, August 2026
+- Status: printed and received by the owner (owner-confirmed)
 
 Printer-specific requirements must always be checked before production. If a printer requires a different PDF standard, color profile, bleed or safe area, prepare an export for that printer without overwriting this archived V1 identity.
 

@@ -95,9 +95,9 @@ approximated:
 | `--color-paper-faint` | `#7b7e84` | Metadata, eyebrows, de-emphasized text (WCAG AA-checked — see ADR-010) |
 | `--color-brass` | `#c9a15a` | The one accent color — used sparingly (the wordmark's period, eyebrow labels, focus rings) |
 
-No CMYK/Pantone values exist yet — print color conversion is deferred
-until an actual print piece (business card, etc.) is designed. Do not
-guess print values from these hex codes.
+No CMYK/Pantone values are recorded for these colors. Do not guess print
+values from these hex codes; check the printer's color profile
+requirements before producing any print piece (see section 10).
 
 ## 7. Usage rules
 
@@ -135,13 +135,22 @@ location ("Tilburg · Netherlands"). One neutral English card is used
 across all three site locales for now — see ADR-011 for why a
 three-language card system wasn't built in this pass.
 
-## 10. Print / business card readiness
+## 10. Print / business card
 
-Not designed yet. The wordmark and mark SVGs are vector, font-independent
-(outlined paths), and scale cleanly to any size, so they're ready to
-import into a print/design tool when that work starts. CMYK conversion,
-bleed/safe-area setup, and the actual business-card layout are a
-separate, later task.
+Business card v1 (Batch 1) is approved and archived in
+`business-cards/v1/`: print-ready PDF, preview PDF and tracked QR image.
+Its [README](business-cards/v1/README.md) is the record for card content,
+dimensions, bleed, tracking URL, file checksums and reprint checks.
+Campaign tracking and the print preflight checklist are in
+`docs/MARKETING.md`.
+
+Do not overwrite the archived v1 files. Printer-specific exports are made
+separately, and a materially different design is a new version with its
+own `utm_content` value.
+
+The wordmark and mark SVGs are vector, font-independent (outlined paths)
+and scale cleanly, so they can be used for other print pieces. Other print
+formats are not designed yet.
 
 ## 11. Asset list
 
@@ -165,4 +174,10 @@ brand/
   social/
     jomo-og-1200x630.svg
     jomo-og-1200x630.png
+  business-cards/
+    v1/
+      README.md
+      JOMO_Studio_Business_Card_Print_Ready.pdf
+      JOMO_Studio_Business_Card_Preview.pdf
+      jomo_business_card_qr.png
 ```

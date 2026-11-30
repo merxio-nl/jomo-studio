@@ -87,7 +87,7 @@ For a new batch, never overwrite the historical campaign identity if doing so wo
 
 ## 5. Business card production baseline
 
-Current format prepared for batch 1:
+Format of batch 1:
 
 - Finished size: 85 × 55 mm
 - Bleed: 3 mm on all sides
@@ -101,13 +101,14 @@ Current format prepared for batch 1:
 
 Before printing, verify the chosen print shop's required size, bleed, PDF standard, color profile, minimum text size and safe-area rules. The printer specification overrides this baseline where necessary.
 
-### Planned first physical run
+### First physical run
 
-- Quantity: 100 cards
-- Intended print timing/location: Berlin, August 2026
+- Status: printed and received by the owner (owner-confirmed)
+- Planned quantity: 100 cards
+- Original print plan: Berlin, August 2026
 - Tracking identity: `business_card / offline / jomo_launch_2026 / card_v1`
 
-The intended location/timing is operational context, not a permanent brand location.
+The original plan's location/timing is operational context, not a permanent brand location.
 
 ## 6. Measurement workflow
 
@@ -135,7 +136,7 @@ Keep this table updated whenever a new tracked asset goes live.
 
 | Status | Asset | Source | Medium | Campaign | Content | Destination | Notes |
 |---|---|---|---|---|---|---|---|
-| Planned / print-ready | Business card batch 1 | `business_card` | `offline` | `jomo_launch_2026` | `card_v1` | `https://jomostudio.nl/?utm_source=business_card&utm_medium=offline&utm_campaign=jomo_launch_2026&utm_content=card_v1` | First run, 100 cards; intended Berlin print |
+| Printed / received | Business card batch 1 | `business_card` | `offline` | `jomo_launch_2026` | `card_v1` | `https://jomostudio.nl/?utm_source=business_card&utm_medium=offline&utm_campaign=jomo_launch_2026&utm_content=card_v1` | First run, planned quantity 100; receipt owner-confirmed |
 
 ## 8. Versioning policy
 

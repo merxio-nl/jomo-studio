@@ -442,3 +442,31 @@ Google Analytics 4 (Measurement ID `G-4EZXY0FQH5`) was added to `src/layouts/Bas
 **Why:** The owner asked for GA4 across the whole site plus visibility into contact-intent clicks, with no design/copy/functionality changes. A single shared-layout snippet plus one delegated listener satisfies both with the smallest possible diff, and reuses the production/preview gating pattern already established for SEO indexing.
 
 **How to apply:** A future `tel:` link needs no extra tracking work — the delegated listener already matches it. A new outbound contact channel (a different domain/pattern) needs one more `href.startsWith(...)` branch in the same listener.
+
+---
+
+## ADR-014: Codex as primary implementation agent, AGENTS.md as canonical rules
+
+**Date:** 2026-11-30
+**Status:** Accepted
+**Supersedes:** ADR-001, only as to which agent implements and where agent
+rules live.
+
+1. **Codex (in VS Code) is the primary implementation agent.**
+2. **Claude Code is a supported alternative** in the same role, under the
+   same rules, limits and approval requirements.
+3. **`AGENTS.md` is the canonical, tool-neutral rules file.** `CLAUDE.md`
+   imports it and holds only Claude Code-specific notes.
+
+Unchanged from ADR-001: the repository owner makes final product decisions,
+ChatGPT is architect, planning partner and independent reviewer, and GitHub
+is the shared source of truth. Publish, merge and deploy still require the
+owner's explicit authorization.
+
+**Why:** Implementation work moves to Codex while Claude Code stays usable.
+One shared rules file avoids duplicate instructions that could contradict
+each other.
+
+**How to apply:** Change shared agent rules in `AGENTS.md` only. See
+`docs/WORKFLOW.md` for responsibilities and handoff. Earlier ADRs that name
+Claude Code or `CLAUDE.md` remain as historical record.

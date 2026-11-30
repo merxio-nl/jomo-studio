@@ -20,6 +20,29 @@ design decisions are recorded here.
 - The site must support adding future projects/case studies — the content
   structure does not assume a fixed, small project count.
 
+## Production
+
+- Production domain: `https://jomostudio.nl` (`www.jomostudio.nl`
+  redirects to it). Checked on 2026-11-30: canonical, hreflang and the
+  `robots.txt` sitemap reference all use this domain.
+- Hosting: Vercel, connected to the GitHub repository
+  `merxio-nl/jomo-studio`.
+- ADR-010 describes the earlier state, before a production domain was
+  assigned.
+
+## Current architecture
+
+- Astro (static output), Tailwind CSS v4 (`@theme` block in
+  `src/styles/global.css`), and Astro Content Collections (schema in
+  `src/content.config.ts`). Node `>=22.12.0`.
+- Each locale has a homepage, a Work index (`work/`) and per-project
+  case-study pages (`work/<slug>`). Route files in `src/pages/` use the
+  shared views in `src/components/views/`.
+- `site` in `astro.config.mjs` is derived from Vercel's build-time
+  environment variables, not a hardcoded domain.
+- `noindex` applies to every non-production build; GA4 loads only in
+  production (see ADR-013). Both depend on `VERCEL_ENV`.
+
 ## Verified project facts
 
 These are the real facts behind each case study on the site. Do not add

@@ -1,25 +1,42 @@
 # WORKFLOW.md
 
+Agent rules (content, security, tools, Git, reporting) are defined in
+`AGENTS.md`. This file covers who does what and how work is handed off.
+
+## Responsibilities
+
+- **Repository owner** — sets direction, makes final product decisions,
+  approves client-facing content, reviews the Preview, and authorizes
+  publishing, merging and deploying.
+- **ChatGPT** (architect/planning partner) — turns direction into a task
+  specification (scope, constraints, acceptance criteria), reviews the PR
+  against it, and may recommend approval or corrections. It does not grant
+  merge/deploy authorization.
+- **Codex** (implementation agent, in VS Code) — implements the approved
+  task following `AGENTS.md`, verifies it, reports results and limitations,
+  and addresses review feedback. Claude Code may fill this role under the
+  same rules.
+- **GitHub** — holds branches, commits and Pull Requests as the shared
+  source of truth and review record. A pushed branch or open PR is not an
+  approval.
+
+The owner may explicitly delegate a specific action. Delegation covers that
+action only.
+
 ## Collaboration loop
 
-1. **Product owner** sets direction and makes final product decisions.
-2. **ChatGPT** (architect/planning partner) turns direction into a concrete
-   task specification: scope, constraints, acceptance criteria.
-3. **Claude Code** implements the task directly in the repository, following
-   `CLAUDE.md` and the task specification.
-4. **Verification** — Claude Code verifies the change itself (Playwright for
-   UI/browser checks, Context7 for any library/API correctness) before
-   reporting it done.
-5. **GitHub** — the change is pushed as a branch/commit/PR, acting as the
-   shared source of truth between ChatGPT and Claude Code.
-6. **ChatGPT review** — reviews the diff/PR against the task specification.
-7. **Corrections** — Claude Code addresses review feedback via further small
-   commits on the same branch.
-8. **Approval** — ChatGPT may review changes and recommend approval, but
-   final product approval and authorization to merge/deploy remain with the
-   repository owner, unless the owner explicitly delegates a specific
-   action. The branch is merged/deployed only once approved, and only as
-   explicitly instructed.
+1. **Owner** sets direction.
+2. **ChatGPT** writes the task specification.
+3. **Codex** implements it on a feature branch.
+4. **Codex** verifies the change (Playwright for UI/browser checks, Context7
+   for library/API correctness) before reporting it done.
+5. **Owner** authorizes publishing; **Codex** commits, pushes and opens the
+   PR on GitHub.
+6. **ChatGPT** reviews the diff/PR against the specification.
+7. **Codex** addresses feedback with further small commits on the same
+   branch, with the same publish authorization requirement.
+8. **Owner** reviews the Preview and gives final approval. The branch is
+   merged/deployed only once approved, and only as explicitly instructed.
 
 ## Git workflow
 
@@ -37,16 +54,16 @@
 ## Repository/PR as the async handoff layer
 
 For implementation tasks that produce repository changes, the repository and
-GitHub Pull Requests are the asynchronous communication layer between Claude
-Code and ChatGPT:
+GitHub Pull Requests are the asynchronous communication layer between the
+implementation agent and ChatGPT:
 
 1. Work on a dedicated feature branch.
 2. Verify the implementation before reporting completion.
 3. Only after explicit owner authorization to publish the work, commit and
    push the feature branch.
 4. Create a GitHub Pull Request when GitHub CLI/API access is available.
-5. The PR is the primary handoff artifact from Claude Code to ChatGPT —
-   ChatGPT reviews the PR itself, not a separate report.
+5. The PR is the primary handoff artifact from the implementation agent
+   to ChatGPT — ChatGPT reviews the PR itself, not a separate report.
 
 ### PR description structure
 

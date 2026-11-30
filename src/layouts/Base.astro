@@ -18,9 +18,8 @@ const ogLocales: Record<Lang, string> = {
 };
 const langCodes = Object.keys(languages) as Lang[];
 
-// Astro.site is derived from real deployment data (Vercel's own env vars —
-// see astro.config.mjs), never a guessed domain, so these URLs are correct
-// on preview and production alike.
+// Astro.site is derived from Vercel's own env vars rather than hardcoded
+// (see astro.config.mjs); the production domain is https://jomostudio.nl.
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const alternateURLs = langCodes.map((code) => ({
   lang: code,
@@ -28,10 +27,9 @@ const alternateURLs = langCodes.map((code) => ({
 }));
 const defaultURL = new URL(alternateLangPath(Astro.url.pathname, defaultLang), Astro.site).toString();
 
-// No production domain is attached yet, so every non-production build
-// (local dev/build and every Vercel Preview) is marked noindex. Once this
-// branch is merged and Vercel promotes an actual Production deployment,
-// VERCEL_ENV flips to "production" with no code change needed here.
+// Only the Production deployment is indexable. Every non-production build
+// (local dev/build and every Vercel Preview) is marked noindex, based on
+// Vercel's build-time VERCEL_ENV signal.
 const isProduction = process.env.VERCEL_ENV === 'production';
 
 // One neutral social card across all three locales for now — see
