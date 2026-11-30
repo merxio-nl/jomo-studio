@@ -1,0 +1,31 @@
+{
+  "title": "ФО English",
+  "category": "Website voor een onderwijsstudio",
+  "tagline": "Een tweetalige website voor een onderwijsstudio, met een systeem om aanvragen van leerlingen te automatiseren.",
+  "featured": true,
+  "order": 0,
+  "summary": "Een tweetalige website voor een onderwijsstudio: kennismaking met de docent en de lesvormen, een vragenlijst in meerdere stappen en contact via Telegram.",
+
+  "liveUrl": "https://fo-english.com",
+  "tags": ["Webdevelopment", "Lokalisatie", "Automatisering"],
+
+  "coverImage": "/images/projects/fo-english/site/desktop.webp",
+  "coverImageAlt": "Homepage van ФО English op desktop, in het Russisch, met het onderdeel Speaking Club: uitleg over de gespreksoefening, lesthema's en hoe deelname werkt",
+
+  "facts": [
+    { "label": "Type", "value": "Website voor een onderwijsstudio" },
+    { "label": "Talen van de site", "value": "Russisch en Oekraïens" },
+    { "label": "Contact", "value": "Telegram" }
+  ],
+
+  "problem": "Het doel was een website voor een onderwijsstudio waar toekomstige leerlingen de docent kunnen leren kennen, de lesvormen kunnen bekijken en een passende manier kunnen kiezen om contact op te nemen.",
+  "solution": "Ik bouwde een responsive website in het Russisch en Oekraïens die het lesaanbod presenteert, met een vragenlijst in meerdere stappen en een koppeling met Telegram. Om de verwerking van aanvragen te automatiseren heb ik een systeem gebouwd en getest dat de gegevens naar Google Sheets stuurt en e-mailmeldingen verzendt. Het systeem is klaar om het ontvangen van aanvragen aan te zetten.",
+  "outcome": "De studio heeft nu een eigen website, een handige manier om met toekomstige leerlingen te communiceren en een technische basis om het bedrijf verder uit te breiden.",
+
+  "siteShowcase": [
+    { "src": "/images/projects/fo-english/site/desktop.webp", "alt": "Homepage van ФО English op desktop, in het Russisch, met het onderdeel Speaking Club: uitleg over de gespreksoefening, lesthema's en hoe deelname werkt" }
+  ],
+  "siteShowcaseMobile": [
+    { "src": "/images/projects/fo-english/site/mobile.webp", "alt": "Startscherm van ФО English op een telefoon, in het Russisch, met navigatie, kop en knoppen om een lesvorm te kiezen" }
+  ]
+}
