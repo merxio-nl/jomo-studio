@@ -1,0 +1,31 @@
+{
+  "title": "ФО English",
+  "category": "Education studio website",
+  "tagline": "A bilingual website for an education studio, with a system for automating student enquiries.",
+  "featured": true,
+  "order": 0,
+  "summary": "A bilingual website for an education studio: an introduction to the teacher and the learning formats, a multi-step questionnaire and contact through Telegram.",
+
+  "liveUrl": "https://fo-english.com",
+  "tags": ["Web development", "Localisation", "Automation"],
+
+  "coverImage": "/images/projects/fo-english/site/desktop.webp",
+  "coverImageAlt": "ФО English homepage on desktop, in Russian, showing the Speaking Club section: a description of the conversation practice, lesson topics and how taking part works",
+
+  "facts": [
+    { "label": "Format", "value": "Education studio website" },
+    { "label": "Site languages", "value": "Russian and Ukrainian" },
+    { "label": "Contact", "value": "Telegram" }
+  ],
+
+  "problem": "The goal was a website for an education studio where prospective students can get to know the teacher, explore the learning formats and choose how to get in touch.",
+  "solution": "I built a responsive website in Russian and Ukrainian that presents the studio's educational services, with a multi-step questionnaire and Telegram integration. To automate the handling of student enquiries, I implemented and tested a system that passes the data to Google Sheets and sends email notifications. The system is ready for enquiry intake to be switched on.",
+  "outcome": "The studio now has its own website, a convenient way to communicate with prospective students and a technical foundation for growing the business further.",
+
+  "siteShowcase": [
+    { "src": "/images/projects/fo-english/site/desktop.webp", "alt": "ФО English homepage on desktop, in Russian, showing the Speaking Club section: a description of the conversation practice, lesson topics and how taking part works" }
+  ],
+  "siteShowcaseMobile": [
+    { "src": "/images/projects/fo-english/site/mobile.webp", "alt": "ФО English home screen on a phone, in Russian, with navigation, headline and buttons for choosing a lesson format" }
+  ]
+}

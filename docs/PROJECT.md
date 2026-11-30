@@ -94,6 +94,30 @@ new information from the repository owner.
   channel; some traffic comes from QR codes on printed cards tracked with
   UTM parameters. No order counts, revenue, or growth figures are known.
 
+### ФО English
+
+- Education studio website, live at `https://fo-english.com`. The name uses
+  Cyrillic "ФО". The repository owner approved publishing the case study.
+- Checked on the public site on 2026-11-30: HTTPS on the custom domain
+  (`http://` and `www.` redirect to it), Russian (`/`) and Ukrainian
+  (`/ua/`) versions, a Speaking Club and private lessons, a teacher
+  section, Telegram links with prefilled messages, and a 4-step
+  questionnaire (`/quiz/`, `/ua/quiz/`).
+- Implemented, and previously tested and confirmed by the repository
+  owner (2026-11-30): the Google Sheets integration for student enquiries
+  with email notifications. The agent did not independently verify it. The
+  site's privacy page describes this flow.
+- **Not currently enabled:** on 2026-11-30 the questionnaire was closed to
+  submissions in production. Do not describe on-site lead intake as live
+  until the owner confirms it is open; then update the case study in all
+  three locales. No test submissions were made.
+- No client or teacher name, location, year, timeline, student counts,
+  revenue or conversion figures are approved for publication.
+- Screenshots (`public/images/projects/fo-english/site/`) show the public
+  Russian homepage and are used in all three locales: the desktop image is
+  the Speaking Club section, the mobile image is the hero. The desktop
+  composition keeps the headline clear of the phone mockup that overlaps it.
+
 ## Contact facts
 
 - Email, WhatsApp, and Telegram are the current contact channels
