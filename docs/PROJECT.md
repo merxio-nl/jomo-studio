@@ -118,6 +118,42 @@ new information from the repository owner.
   the Speaking Club section, the mobile image is the hero. The desktop
   composition keeps the headline clear of the phone mockup that overlaps it.
 
+## Homepage structure (branch `feat/occam-final-release`, pending owner approval)
+
+- Order: Header → Selected Projects (`#work`) → Services (`#services`) →
+  Contact (`#contact`) → compact Footer (wordmark, tagline, contact links,
+  location, copyright).
+- Primary navigation: Work, Services, Contact, plus the EN/RU/NL language
+  selector. The separate "start project" nav button was removed.
+- Removed from the homepage: standalone Hero, Philosophy, Process, the
+  separate About Creator section, the footer Navigate column and the
+  `work.intro` paragraph. The components (`Hero`, `StudioPhilosophy`,
+  `Creator`, `Process`) and their now-unused `ui.ts` keys (34 per
+  language) were verified unreferenced and deleted in the final polish pass.
+- Homepage meta and the Services intro describe websites, visual design and
+  Telegram commerce solutions (not websites alone). Footer tagline: "Websites
+  and digital solutions, from idea to launch." (RU/NL localized).
+- Project order: ФО English (featured), ALLROUND4YOU, Apaxic Towing,
+  RugFlag, Universal Plug.
+- Services: Strategy, Design, Development, Telegram Commerce.
+
+### Telegram Commerce (service)
+
+- Presented only as a service. Do not publish store names, client
+  identities, external store links, screenshots, internal architecture,
+  customer data, financial figures or unsupported commercial claims.
+- EN/RU/NL summary uses the owner-approved copy; the three item labels per
+  language are implementation wording awaiting owner confirmation.
+
+### Testimonials
+
+- `src/components/Testimonial.astro` renders a compact quote and
+  attribution on a case-study page only when the project entry has a
+  `testimonial` (quote and author). With no data nothing is rendered.
+- No testimonial is committed. The ALLROUND4YOU testimonial stays
+  unpublished until the client approves the exact quotation, translation
+  and attribution.
+
 ## Contact facts
 
 - Email, WhatsApp, and Telegram are the current contact channels

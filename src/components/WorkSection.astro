@@ -17,19 +17,16 @@ const featured = projects.find((p) => p.data.featured) ?? projects[0];
 const rest = projects.filter((p) => p !== featured);
 ---
 
-<section id="work" class="border-t border-[var(--color-hairline)] py-12 md:py-16">
+<section id="work" class="pt-24 pb-12 md:pt-32 md:pb-16">
   <div class="mx-auto max-w-6xl px-6 md:px-10">
     <div data-reveal class="flex flex-wrap items-end justify-between gap-4">
       <div class="max-w-xl">
         <p class="text-eyebrow uppercase text-[var(--color-brass)]">
           {t('work.eyebrow')}
         </p>
-        <h2 class="mt-2 text-h2 font-display text-[var(--color-paper)]">
+        <h1 class="mt-2 text-h2 font-display text-[var(--color-paper)]">
           {t('work.heading')}
-        </h2>
-        <p class="mt-3 text-lead text-[var(--color-paper-muted)]">
-          {t('work.intro')}
-        </p>
+        </h1>
       </div>
       <a
         href={localizedPath('/work/', lang)}
@@ -40,9 +37,9 @@ const rest = projects.filter((p) => p !== featured);
       </a>
     </div>
 
-    <div class="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2">
       {featured && (
-        <div class="sm:col-span-2 lg:col-span-2">
+        <div class="sm:col-span-2">
           <WorkCard project={featured} lang={lang} eager />
         </div>
       )}

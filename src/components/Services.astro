@@ -31,6 +31,16 @@ const groups = [
       t('services.development.item3'),
     ],
   },
+  {
+    number: '04',
+    name: t('services.telegram.name'),
+    summary: t('services.telegram.summary'),
+    items: [
+      t('services.telegram.item1'),
+      t('services.telegram.item2'),
+      t('services.telegram.item3'),
+    ],
+  },
 ];
 ---
 
@@ -49,7 +59,7 @@ const groups = [
     </div>
 
     <div
-      class="mt-8 grid gap-px overflow-hidden rounded-lg border border-[var(--color-hairline)] bg-[var(--color-hairline)] md:grid-cols-3"
+      class="mt-8 grid gap-px overflow-hidden rounded-lg border border-[var(--color-hairline)] bg-[var(--color-hairline)] md:grid-cols-2 lg:grid-cols-4"
     >
       {
         groups.map((group) => (
