@@ -39,7 +39,7 @@
    */
 
   /* Display — reserved for the few highest-emphasis statements on the
-     site (the hero line, the JOMO manifesto). Dense and confident rather
+     site (currently unused on the homepage). Dense and confident rather
      than simply large: heavier weight, tighter tracking and line-height
      than H1. Not used for routine section headings. */
   --text-display: clamp(1.875rem, 1.5rem + 2vw, 2.75rem);
@@ -53,27 +53,24 @@
   --text-h1--letter-spacing: -0.008em;
   --text-h1--font-weight: 600;
 
-  /* H2 — section headings (Services, Work, Studio, Creator, Process,
-     Contact). */
+  /* H2 — section headings (Services, Work, Contact). */
   --text-h2: clamp(1.375rem, 1.2rem + 0.9vw, 1.75rem);
   --text-h2--line-height: 1.25;
   --text-h2--letter-spacing: -0.005em;
   --text-h2--font-weight: 600;
 
-  /* H3 / card title — project titles, service names, case-study labels,
-     the creator's name, process step names. */
+  /* H3 / card title — project titles, service names, case-study labels. */
   --text-h3: 1.125rem;
   --text-h3--line-height: 1.4;
   --text-h3--font-weight: 600;
 
-  /* Lead — the one supporting line directly under a heading (hero
-     subhead, section intros). */
+  /* Lead — the one supporting line directly under a heading (section
+     intros). */
   --text-lead: 1.0625rem;
   --text-lead--line-height: 1.6;
   --text-lead--font-weight: 400;
 
-  /* Body — running copy: case-study narrative, creator bio, process
-     detail, service summaries. */
+  /* Body — running copy: case-study narrative, service summaries. */
   --text-body: 1rem;
   --text-body--line-height: 1.65;
   --text-body--font-weight: 400;
@@ -103,7 +100,7 @@
     color-scheme: dark;
 
     /*
-     * Anchor-nav targets (Nav's #work/#services/#studio/#creator/#contact
+     * Anchor-nav targets (Nav's #work/#services/#contact
      * links) would otherwise land with the section's heading/eyebrow
      * tucked under the fixed header. scroll-padding-top on the scrolling
      * root applies to every anchor jump site-wide — new sections don't

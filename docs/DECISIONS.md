@@ -470,3 +470,19 @@ each other.
 **How to apply:** Change shared agent rules in `AGENTS.md` only. See
 `docs/WORKFLOW.md` for responsibilities and handoff. Earlier ADRs that name
 Claude Code or `CLAUDE.md` remain as historical record.
+
+---
+
+## ADR-015: Homepage simplified to projects, services and contact
+
+**Date:** 2026-12-02
+**Status:** Accepted (owner-approved 2026-12-02; implemented on `feat/occam-final-release`)
+
+1. The homepage is Header → Selected Projects → Services → Contact → compact Footer.
+2. Hero, Philosophy, Process, the separate About Creator section and the footer Navigate column are removed from the homepage; primary nav is Work, Services, Contact and the language selector.
+3. Telegram Commerce is added as a service, with no client-identifying or confidential detail.
+4. A reusable `Testimonial` component renders only when approved data exists in a project entry.
+
+**Why:** Owner direction to prioritize real projects, clear commercial offerings and direct contact paths.
+
+**How to apply:** Do not add testimonial data without client approval of wording, translation and attribution. Unreferenced removed components and unused i18n keys can be deleted in a separate, explicitly approved task.

@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Nav from '../Nav.astro';
 import Footer from '../Footer.astro';
 import DeviceShowcase from '../DeviceShowcase.astro';
+import Testimonial from '../Testimonial.astro';
 import { useTranslations, localizedPath, type Lang } from '../../i18n/utils';
 
 interface Props {
@@ -28,6 +29,7 @@ const {
   solution,
   collaboration,
   outcome,
+  testimonial,
   workGallery,
   siteShowcase,
   siteShowcaseMobile,
@@ -201,6 +203,9 @@ const nextSlug = next.id.split('/').slice(1).join('/');
         </div>
       </section>
     )}
+
+    <!-- Testimonial: renders only when approved quote data exists -->
+    {testimonial && <Testimonial quote={testimonial.quote} author={testimonial.author} />}
 
     <!-- Live site CTA -->
     <section class="border-t border-[var(--color-hairline)] py-8 md:py-10">
